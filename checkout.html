@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .checkout-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .order-summary,
+        .checkout-form {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #28a745;
+            color: #28a745;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        #back-to-shop {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #007bff;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #back-to-shop:hover {
+            background: #0069d9;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Checkout</h1>
+
+    <div class="checkout-container">
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <div id="cart-summary"></div>
+            <div class="total" id="cart-total"></div>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="checkout-form">
+            <h2>Billing Details</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="card">Credit Card (demo)</label>
+                    <input type="text" id="card" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="success-message">
+        ✅ Thank you! Your order has been placed.
+        <br><br>
+        <button id="back-to-shop">Back to Shop</button>
+    </div>
+
+    <script>
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const cartSummary = document.getElementById("cart-summary");
+        const cartTotal = document.getElementById("cart-total");
+        const checkoutForm = document.getElementById("checkout-form");
+        const successMessage = document.getElementById("success-message");
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartSummary.innerHTML = "<p>Your cart is empty</p>";
+                cartTotal.textContent = "";
+                return;
+            }
+            let total = 0;
+            cartSummary.innerHTML = cart.map(item => {
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+          <div class="cart-item">
+            <span>${item.title} (x${item.quantity})</span>
+            <span>$${itemTotal.toFixed(2)}</span>
+          </div>
+        `;
+            }).join("");
+            cartTotal.textContent = "Total: $" + total.toFixed(2);
+        }
+
+        // Handle checkout form submit
+        checkoutForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Fake "processing"
+            successMessage.style.display = "block";
+            checkoutForm.style.display = "none";
+            cartSummary.innerHTML = "";
+            cartTotal.textContent = "";
+
+            // Clear cart
+            cart = [];
+            localStorage.setItem("cartItems", JSON.stringify(cart));
+        });
+        // Back to shop button
+        document.getElementById("back-to-shop").addEventListener("click", () => {
+            window.location.href = "index.html"; // change this to your shop page filename
+        });
+
+        renderCart();
+    </script>
+</body>
+
+</html>

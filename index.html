@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="assets/images/shopping.png" alt="logo">
+      <h1>ShopEasy</h1>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search for products...">
+      <button id="clear-search" class="clear-btn" aria-label="Clear search">
+        <ion-icon name="close"></ion-icon>
+      </button>
+
+    </div>
+    <div class="cart-icon">
+      <ion-icon name="cart-outline"></ion-icon>
+      <span class="cart-count">0</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-title">
+      <h2>Sweet Bites Store</h2>
+      <p>
+        Delicious treats baked fresh, ready to brighten your day.</p>
+    </div>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="dessert">Dessert</button>
+      <button class="filter-btn" data-filter="cake">Cake</button>
+      <button class="filter-btn" data-filter="pastry">Pastry</button>
+    </div>
+
+    <div class="products-grid">
+
+    </div>
+
+
+
+    <div class="modal" id="cartModal">
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Your Cart</h2>
+          <button class="close-modal">
+            <ion-icon name="close"></ion-icon>
+          </button>
+        </div>
+        <div class="cart-items">
+
+        </div>
+        <div class="cart-footer">
+          <span class="total">Total: <span class="cart-total">$0.00</span></span>
+          <button class="checkout-btn">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/js/index.js" defer></script>
+</body>
+
+</html>
